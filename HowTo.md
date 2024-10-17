@@ -1,18 +1,22 @@
-### Shared folder scripts
+## Shared folder scripts
 ---
-The lab/shared or lab_light/shared is shared between all machines, this feature is granted by Kathará. 
+The lab/shared or lab_light/shared directory is shared between all machines, a feature provided by Kathará.
+### Caldera agents
 
-Inside you will find some scripts that have been placed there to allow for an easy startup of services.
+Inside this directory, you'll find several scripts designed to simplify the startup of services:
 
+- [init_caldera_b_sandcat.sh](https://github.com/g4br-i/KathaRange/blob/main/lab/shared/init_caldera_b_sandcat.sh)
 
-[init_caldera_b_sandcat.sh](https://github.com/g4br-i/KathaRange/blob/main/lab/shared/init_caldera_b_sandcat.sh)
+  This script initializes a blue agent on a machine. The machine must have network access to the Caldera main server.
 
-this script will initialize a blue agent on a machine, the machine must be able to reach the Caldera main server
+- [init_caldera_r_sandcat.sh](https://github.com/g4br-i/KathaRange/blob/main/lab/shared/init_caldera_r_sandcat.sh)
 
-[init_caldera_r_sandcat.sh](https://github.com/g4br-i/KathaRange/blob/main/lab/shared/init_caldera_r_sandcat.sh)
+  This script initializes a red agent on a machine. The machine must have network access to the Caldera main server.
 
-this script will initialize a red agent on a machine, the machine must be able to reach the Caldera main server
+- [init_caldera_br_sandcat.sh](https://github.com/g4br-i/KathaRange/blob/main/lab/shared/init_caldera_br_sandcat.sh)
 
-[init_caldera_br_sandcat.sh](https://github.com/g4br-i/KathaRange/blob/main/lab/shared/init_caldera_br_sandcat.sh)
+  This script initializes both blue and red agents on the same machine. The machine must have network access to the Caldera main server.
 
-this script will initialize on the same machine both blue and red agents.
+To initialize a Caldera agent on the machines, simply add the following line (⚠️ replace (r|b|br) with either r, b, or br) to the corresponding machine's .startup script:
+
+`/bin/bash /shared/init_caldera_(r|b|br)_sandcat.sh`  
